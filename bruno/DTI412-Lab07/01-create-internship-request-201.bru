@@ -1,0 +1,30 @@
+meta {
+  name: Create Internship Request (201)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/requests/
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "student": 1,
+    "company_name": "TechCorp",
+    "position": "Backend Developer Intern",
+    "start_date": "2026-06-01",
+    "end_date": "2026-08-31"
+  }
+}
+
+docs {
+  Screenshot 2: expects 201 Created.
+  Prerequisite: a StudentProfile with id=1 must exist (create one via /api/v1/students/ or Django admin).
+}

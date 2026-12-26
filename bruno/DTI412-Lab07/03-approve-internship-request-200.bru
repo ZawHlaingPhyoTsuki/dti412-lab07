@@ -1,0 +1,16 @@
+meta {
+  name: Approve Internship Request (200)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/requests/1/approve/
+  body: none
+  auth: none
+}
+
+docs {
+  Screenshot 4: expects 200 OK with approved request data.
+  Prerequisite: InternshipRequest with id=1 must exist (run request 01 first).
+}
