@@ -1,0 +1,26 @@
+meta {
+  name: 04 - Update Internship Request (nested student update)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/requests/1/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "student": {
+      "gpa": 3.80,
+      "major": "Software Engineering"
+    },
+    "position": "Full Stack Developer Intern"
+  }
+}
+
+docs {
+  Challenge A (update): PATCH updates the InternshipRequest and its nested StudentProfile in one payload.
+  Requires auth as the owning student (or staff). Run 01 first so id=1 exists.
+}

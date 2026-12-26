@@ -1,0 +1,20 @@
+meta {
+  name: 05 - Filter Requests by Status (Challenge B)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/requests/
+  body: none
+  auth: inherit
+}
+
+params:query {
+  status: APPROVED
+}
+
+docs {
+  Challenge B: DjangoFilterBackend filter. Try status=PENDING or status=REJECTED too.
+  Requires auth (any authenticated user can read).
+}

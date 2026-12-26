@@ -1,0 +1,19 @@
+meta {
+  name: 06 - Search Requests by Company (Challenge B)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/requests/
+  body: none
+  auth: inherit
+}
+
+params:query {
+  search: TechCorp
+}
+
+docs {
+  Challenge B: SearchFilter on company_name. Requires auth (any authenticated user can read).
+}

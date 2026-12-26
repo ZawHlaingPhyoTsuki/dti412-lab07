@@ -1,5 +1,5 @@
 meta {
-  name: Approve Internship Request (200)
+  name: 03 - Approve Internship Request (200)
   type: http
   seq: 3
 }
@@ -7,10 +7,10 @@ meta {
 post {
   url: {{baseUrl}}/api/v1/requests/1/approve/
   body: none
-  auth: none
+  auth: inherit
 }
 
 docs {
   Screenshot 4: expects 200 OK with approved request data.
-  Prerequisite: InternshipRequest with id=1 must exist (run request 01 first).
+  Requires auth as the owning student (or staff). Run 01 first so id=1 exists.
 }

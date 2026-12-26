@@ -1,5 +1,5 @@
 meta {
-  name: Create Internship Request - Invalid Dates (400)
+  name: 02 - Create Internship Request Invalid Dates (400)
   type: http
   seq: 2
 }
@@ -7,16 +7,17 @@ meta {
 post {
   url: {{baseUrl}}/api/v1/requests/
   body: json
-  auth: none
-}
-
-headers {
-  Content-Type: application/json
+  auth: inherit
 }
 
 body:json {
   {
-    "student": 1,
+    "student": {
+      "user": 1,
+      "student_id": "STU001",
+      "gpa": 3.50,
+      "major": "Computer Science"
+    },
     "company_name": "TechCorp",
     "position": "Backend Developer Intern",
     "start_date": "2026-08-31",
@@ -25,5 +26,5 @@ body:json {
 }
 
 docs {
-  Screenshot 3: expects 400 Bad Request with end_date validation error.
+  Screenshot 3: expects 400 Bad Request with {"end_date": "End date must be strictly after the start date."}
 }

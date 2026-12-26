@@ -1,5 +1,5 @@
 meta {
-  name: Create Internship Request (201)
+  name: 01 - Create Internship Request (201, nested student)
   type: http
   seq: 1
 }
@@ -7,16 +7,17 @@ meta {
 post {
   url: {{baseUrl}}/api/v1/requests/
   body: json
-  auth: none
-}
-
-headers {
-  Content-Type: application/json
+  auth: inherit
 }
 
 body:json {
   {
-    "student": 1,
+    "student": {
+      "user": 1,
+      "student_id": "STU001",
+      "gpa": 3.50,
+      "major": "Computer Science"
+    },
     "company_name": "TechCorp",
     "position": "Backend Developer Intern",
     "start_date": "2026-06-01",
@@ -25,6 +26,7 @@ body:json {
 }
 
 docs {
-  Screenshot 2: expects 201 Created.
-  Prerequisite: a StudentProfile with id=1 must exist (create one via /api/v1/students/ or Django admin).
+  Challenge A / Screenshot 2: creates an InternshipRequest with a nested StudentProfile (expects 201).
+  - "user" = Django auth user id. If student_id already exists it is updated/reused (user not required).
+  - Requires auth (Challenge C): logged-in student owner or staff.
 }
